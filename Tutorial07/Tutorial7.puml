@@ -1,0 +1,41 @@
+@startuml
+
+class ProductController {
+  - productService : ProductService
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+}
+
+class ProductService {
+  - productRepository : ProductRepository
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProductById(id : Long) : void
+}
+
+interface ProductRepository {
+  + findAllProducts() : List<Product>
+  + findProductById(id : Long) : Optional<Product>
+  + saveProduct(product : Product) : Product
+  + deleteProduct(id : Long) : boolean
+  + findByName(name : String) : List<Product>
+  + getAllSummaries() : List<String>
+}
+
+class InMemoryRepository {
+  - store : Map<Long, Product>
+  - nextId : Long
+}
+
+class DatabaseRepository
+
+' <|.. realisation (implements): dashed line, hollow triangle
+ProductRepository <|.. InMemoryRepository
+ProductRepository <|.. DatabaseRepository
+
+' ..> dependency (uses): dotted line, open arrowhead
+ProductController ..> ProductService
+ProductService ..> ProductRepository
+
+@enduml
